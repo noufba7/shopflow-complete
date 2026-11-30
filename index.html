@@ -2351,4 +2351,36 @@ react/cjs/react-jsx-runtime.production.js:
    * LICENSE file in the root directory of this source tree.
    *)
 */
+  <script>
+(function () {
+  var EMAIL = "nouf.baabad7@gmail.com";
+  function add() {
+    var f = document.querySelector("footer");
+    if (!f) return;
+    var ar = document.documentElement.lang !== "en";
+    var txt = (ar ? "من إعداد: نوف محمد" : "Created by Nouf Mohammed") + " · ";
+    var lnk = ar ? "تواصل معي" : "Contact me";
+    var p = f.querySelector("#author-credit");
+    if (p) {
+      if (p.firstChild.nodeValue !== txt) { p.firstChild.nodeValue = txt; p.lastChild.textContent = lnk; }
+      return;
+    }
+    var logo = f.querySelector(".text-\\[18px\\]");
+    if (!logo || !logo.parentNode) return;
+    p = document.createElement("p");
+    p.id = "author-credit";
+    p.style.cssText = "margin-top:16px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.6)";
+    p.appendChild(document.createTextNode(txt));
+    var a = document.createElement("a");
+    a.href = "mailto:" + EMAIL;
+    a.textContent = lnk;
+    a.style.cssText = "color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px";
+    p.appendChild(a);
+    logo.parentNode.appendChild(p);
+  }
+  new MutationObserver(add).observe(document.body, { childList: true, subtree: true, characterData: true });
+  new MutationObserver(add).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  add();
+})();
+</script>
 </script></body></html>
